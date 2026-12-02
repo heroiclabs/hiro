@@ -56,7 +56,7 @@ func (m *stubNakamaModule) GetSatori() runtime.Satori { return m.satori }
 
 type stubSystem struct{}
 
-func (s *stubSystem) GetType() SystemType { return SystemTypeBase }
+func (s *stubSystem) GetType() SystemType { return SystemTypeEconomy }
 func (s *stubSystem) GetConfig() any      { return nil }
 
 //
