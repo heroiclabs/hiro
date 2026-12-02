@@ -589,22 +589,30 @@ func WithRewardMailboxSystem(configFile string, register bool) SystemConfig {
 
 // UnregisterRpc clears the implementation of one or more RPCs registered in Nakama by Hiro gameplay systems with a
 // no-op version (http response 404). This is useful to remove individual RPCs which you do not want to be callable by
-// game clients:
+// game clients. Each ID is the Nakama RPC ID given by the "aliases" option of a method in the HiroService proto service:
 //
-//	hiro.UnregisterRpc(initializer, hiro.RpcId_RPC_ID_ECONOMY_GRANT, hiro.RpcId_RPC_ID_INVENTORY_GRANT)
+//	hiro.UnregisterRpc(initializer, "RPC_ID_ECONOMY_GRANT", "RPC_ID_INVENTORY_GRANT")
 //
 // The behaviour of `initializer.RegisterRpc` in Nakama is last registration wins. It's recommended to use UnregisterRpc
 // only after `hiro.Init` has been executed.
-func UnregisterRpc(initializer runtime.Initializer, ids ...RpcId) error {
+func UnregisterRpc(initializer runtime.Initializer, ids ...string) error {
 	noopFn := func(context.Context, runtime.Logger, *sql.DB, runtime.NakamaModule, string) (string, error) {
 		return "", runtime.NewError("not found", 12) // GRPC - UNIMPLEMENTED
 	}
 	for _, id := range ids {
-		if err := initializer.RegisterRpc(id.String(), noopFn); err != nil {
+		if err := initializer.RegisterRpc(id, noopFn); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+var debugRpcIds = []string{
+	"RPC_ID_EVENT_LEADERBOARD_DEBUG_FILL",
+	"RPC_ID_EVENT_LEADERBOARD_DEBUG_RANDOM_SCORES",
+	"RPC_ID_EVENT_LEADERBOARD_DEBUG_UNENROLL",
+	"RPC_ID_TEAMS_EVENT_LEADERBOARD_DEBUG_FILL",
+	"RPC_ID_TEAMS_EVENT_LEADERBOARD_DEBUG_RANDOM_SCORES",
 }
 
 // UnregisterDebugRpc clears the implementation of ALL debug RPCs registered in Nakama by Hiro gameplay systems with
@@ -616,11 +624,5 @@ func UnregisterRpc(initializer runtime.Initializer, ids ...RpcId) error {
 // The behaviour of `initializer.RegisterRpc` in Nakama is last registration wins. It's recommended to use
 // UnregisterDebugRpc only after `hiro.Init` has been executed.
 func UnregisterDebugRpc(initializer runtime.Initializer) error {
-	ids := []RpcId{
-		RpcId_RPC_ID_EVENT_LEADERBOARD_DEBUG_FILL,
-		RpcId_RPC_ID_EVENT_LEADERBOARD_DEBUG_RANDOM_SCORES,
-		RpcId_RPC_ID_TEAMS_EVENT_LEADERBOARD_DEBUG_FILL,
-		RpcId_RPC_ID_TEAMS_EVENT_LEADERBOARD_DEBUG_RANDOM_SCORES,
-	}
-	return UnregisterRpc(initializer, ids...)
+	return UnregisterRpc(initializer, debugRpcIds...)
 }

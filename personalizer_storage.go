@@ -29,6 +29,8 @@ import (
 const (
 	StoragePersonalizerCollectionDefault = "hiro_datadefinitions"
 
+	storagePersonalizerUploadRpcId = "RPC_ID_STORAGE_PERSONALIZER_UPLOAD"
+
 	storagePersonalizerKeyBase              = "base"
 	storagePersonalizerKeyAchievements      = "achievements"
 	storagePersonalizerKeyEconomy           = "economy"
@@ -98,7 +100,7 @@ func NewStoragePersonalizer(logger runtime.Logger, cacheExpirySec int, collectio
 	}
 
 	if register {
-		err := initializer.RegisterRpc(RpcId_RPC_ID_STORAGE_PERSONALIZER_UPLOAD.String(), rpcStoragePersonalizerUpload(initializer, personalizer))
+		err := initializer.RegisterRpc(storagePersonalizerUploadRpcId, rpcStoragePersonalizerUpload(initializer, personalizer))
 		if err != nil {
 			logger.WithField("error", err.Error()).Error("Error registering storage personalizer upload RPC.")
 		}

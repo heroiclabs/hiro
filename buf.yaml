@@ -8,6 +8,9 @@ lint:
     except:
     - PACKAGE_DIRECTORY_MATCH
     - PACKAGE_VERSION_SUFFIX
+    - RPC_REQUEST_RESPONSE_UNIQUE
+    - RPC_REQUEST_STANDARD_NAME
+    - RPC_RESPONSE_STANDARD_NAME
 modules:
 -   path: .
     name: buf.build/heroiclabs/hiro

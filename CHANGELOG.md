@@ -5,6 +5,14 @@ The format is based on [keep a changelog](http://keepachangelog.com) and this pr
 
 :warning: This server code is versioned separately to the download of the [Hiro game framework](https://heroiclabs.com/hiro/). :warning:
 
+## [Unreleased]
+### Changed
+- Use the Buf toolchain locally with a Go tool definition.
+
+### Fixed
+- The "UnregisterDebugRpc" function also removes the Event Leaderboards debug "Unenroll" RPC.
+- The Auctions "Follow" socket RPC references the correct "AuctionsFollowRequest" input message.
+
 ## [1.37.0] - 2026-11-13
 ### Added
 - Economy store purchases can be validated with a custom IAP provider registered on Nakama server.

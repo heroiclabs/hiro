@@ -9,9 +9,9 @@ Each Hiro system accepts its own configuration file, which is passed to it at in
 
 For example to initialise the Base system:
 
-```
+```go
 baseSystem := hiro.WithBaseSystem("Hiro-Base.json", true)
-_ = hiro.Init(ctx, logger, nk, initializer, baseSystem)
+systems, err := hiro.Init(ctx, logger, db, nk, initializer, "hiro.bin", "LicenseKey", baseSystem)
 ```
 
 ## Satori Usage
