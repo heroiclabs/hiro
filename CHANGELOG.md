@@ -5,6 +5,10 @@ The format is based on [keep a changelog](http://keepachangelog.com) and this pr
 
 :warning: This server code is versioned separately to the download of the [Hiro game framework](https://heroiclabs.com/hiro/). :warning:
 
+## [Unreleased]
+### Removed
+- The Satori Personalizer no longer reads the "Hiro-Base" flag.
+
 ## [1.37.0] - 2026-11-13
 ### Added
 - Economy store purchases can be validated with a custom IAP provider registered on Nakama server.
