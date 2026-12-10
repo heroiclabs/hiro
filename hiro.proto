@@ -1696,6 +1696,8 @@ message EventLeaderboard {
   bool can_update = 39;
   // Indicates if the cohort can be rolled if being claimed at the same time.
   bool can_roll_with_claim = 40;
+  // Time when the player can roll.
+  int64 roll_duration_sec = 41;
 }
 
 // Several event leaderboards the user has access to, resulting from a listing operation.
