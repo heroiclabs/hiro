@@ -1696,7 +1696,7 @@ message EventLeaderboard {
   bool can_update = 39;
   // Indicates if the cohort can be rolled if being claimed at the same time.
   bool can_roll_with_claim = 40;
-  // Time when the player can roll.
+  // Time window in seconds at the beginning of each period during which rolling is allowed. 0 means no limit.
   int64 roll_duration_sec = 41;
 }
 
@@ -3733,6 +3733,8 @@ message TeamEventLeaderboard {
   bool can_update = 40;
   // Indicates if the cohort can be rolled if being claimed at the same time.
   bool can_roll_with_claim = 41;
+  // Time window in seconds at the beginning of each period during which rolling is allowed. 0 means no limit.
+  int64 roll_duration_sec = 42;
 }
 
 // Several team event leaderboards the team has access to, resulting from a listing operation.

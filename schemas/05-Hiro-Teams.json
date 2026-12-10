@@ -452,6 +452,9 @@
         },
         "roll_cooldown_sec": {
           "type": "integer"
+        },
+        "roll_duration_sec": {
+          "type": "integer"
         }
       }
     },
