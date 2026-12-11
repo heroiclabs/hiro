@@ -56,6 +56,7 @@ type EventLeaderboardsConfigLeaderboard struct {
 	EndTimeSec           int64                                                      `json:"end_time_sec,omitempty"`
 	Duration             int64                                                      `json:"duration,omitempty"`
 	MaxRolls             int64                                                      `json:"max_rolls,omitempty"`
+	RollDurationSec      int64                                                      `json:"roll_duration_sec,omitempty"`
 	ScoreTarget          int64                                                      `json:"score_target,omitempty"`
 	ScoreTargetPlayers   int64                                                      `json:"score_target_players,omitempty"`
 	ScoreTimeLimitSec    int64                                                      `json:"score_time_limit_sec,omitempty"`
