@@ -22,14 +22,15 @@ import (
 )
 
 var (
-	ErrEventLeaderboardsNotFound       = runtime.NewError("event leaderboard not found", 3)           // INVALID_ARGUMENT
-	ErrEventLeaderboardsAlreadyClaimed = runtime.NewError("event leaderboard already claimed", 3)     // INVALID_ARGUMENT
-	ErrEventLeaderboardsNotComplete    = runtime.NewError("event leaderboard not complete", 3)        // INVALID_ARGUMENT
-	ErrEventLeaderboardsNotActive      = runtime.NewError("event leaderboard not active", 3)          // INVALID_ARGUMENT
-	ErrEventLeaderboardsNotJoined      = runtime.NewError("event leaderboard cohort not assigned", 9) // FAILED_PRECONDITION
-	ErrEventLeaderboardsNotClaimed     = runtime.NewError("event leaderboard not claimed", 3)         // INVALID_ARGUMENT
-	ErrEventLeaderboardsNotUpdatable   = runtime.NewError("event leaderboard not updatable", 3)       // INVALID_ARGUMENT
-	ErrEventLeaderboardsNotClaimable   = runtime.NewError("event leaderboard not claimable", 3)       // INVALID_ARGUMENT
+	ErrEventLeaderboardsNotFound         = runtime.NewError("event leaderboard not found", 3)           // INVALID_ARGUMENT
+	ErrEventLeaderboardsAlreadyClaimed   = runtime.NewError("event leaderboard already claimed", 3)     // INVALID_ARGUMENT
+	ErrEventLeaderboardsNotComplete      = runtime.NewError("event leaderboard not complete", 3)        // INVALID_ARGUMENT
+	ErrEventLeaderboardsNotActive        = runtime.NewError("event leaderboard not active", 3)          // INVALID_ARGUMENT
+	ErrEventLeaderboardsNotJoined        = runtime.NewError("event leaderboard cohort not assigned", 9) // FAILED_PRECONDITION
+	ErrEventLeaderboardsNotClaimed       = runtime.NewError("event leaderboard not claimed", 3)         // INVALID_ARGUMENT
+	ErrEventLeaderboardsNotUpdatable     = runtime.NewError("event leaderboard not updatable", 3)       // INVALID_ARGUMENT
+	ErrEventLeaderboardsNotClaimable     = runtime.NewError("event leaderboard not claimable", 3)       // INVALID_ARGUMENT
+	ErrEventLeaderboardsRollWindowClosed = runtime.NewError("event leaderboard roll window closed", 3)  // INVALID_ARGUMENT
 )
 
 // EventLeaderboardsConfig is the data definition for the EventLeaderboardsSystem type.
