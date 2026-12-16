@@ -4655,7 +4655,7 @@ components:
           type: boolean
         can_roll_with_claim:
           type: boolean
-        roll_duration_sec:
+        roll_window_ends_sec:
           type: integer
           format: int64
         additional_properties:
@@ -6959,7 +6959,7 @@ components:
           type: boolean
         can_roll_with_claim:
           type: boolean
-        roll_duration_sec:
+        roll_window_ends_sec:
           type: integer
           format: int64
         additional_properties:
