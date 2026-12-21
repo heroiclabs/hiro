@@ -9,6 +9,7 @@ The format is based on [keep a changelog](http://keepachangelog.com) and this pr
 ### Added
 - New option roll duration with Event Leaderboards.
 - (Unity) New "SwitchAccountAsync" method often useful with social sign-in.
+- Support new Authentication provider subsystem in Nakama with Economy initialization.
 
 ### Changed
 - The Satori Personalizer no longer reads the "Hiro-Base" flag.
