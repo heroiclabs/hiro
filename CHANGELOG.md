@@ -5,9 +5,18 @@ The format is based on [keep a changelog](http://keepachangelog.com) and this pr
 
 :warning: This server code is versioned separately to the download of the [Hiro game framework](https://heroiclabs.com/hiro/). :warning:
 
-## [Unreleased]
-### Removed
+## [1.38.0] - 2026-12-21
+### Added
+- New option roll duration with Event Leaderboards.
+- (Unity) New "SwitchAccountAsync" method often useful with social sign-in.
+
+### Changed
 - The Satori Personalizer no longer reads the "Hiro-Base" flag.
+- (Unity) Update to '3.24.0' Nakama/Satori .NET client release.
+- (Unity) The Offline state is now scoped per user to allow for account switchover.
+
+### Fixed
+- Fix error in code generator with "AuctionsFollowRequest" type.
 
 ## [1.37.0] - 2026-11-13
 ### Added
